@@ -11,7 +11,7 @@
 // 5 = Viernes
 // 6 = Sábado
 
-const diasSinServicio = [0,1,2,3,4,5,6]; // Lunes
+const diasSinServicio = [0]; // Lunes
 
 function verificarServicio() {
 
