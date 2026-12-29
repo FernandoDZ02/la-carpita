@@ -11,20 +11,29 @@
 // 5 = Viernes
 // 6 = Sábado
 
-const diasSinServicio = [0]; // Lunes
+const diasSinServicio = [1]; // 0: Dom, 1: Lun, 2: Mar, 3: Mié, 4: Jue, 5: Vie, 6: Sáb
+const modoSinServicio = 2;   // 0: normal | 1: días del arreglo | 2: toda la semana sin servicio
 
 function verificarServicio() {
-
     const hoy = new Date().getDay();
+    const modal = document.getElementById("service-modal");
+    const mensaje = document.getElementById("service-message");
 
-    if (diasSinServicio.includes(hoy)) {
+    let bloquearServicio = false;
+    let textoMensaje = "Hoy no contamos con servicio.<br>Te esperamos mañana.";
 
-        document.getElementById("service-modal")
-            .classList.add("show");
+    if (modoSinServicio === 2) {
+        bloquearServicio = true;
+        textoMensaje = "Por el momento no contamos con servicio en toda la semana.<br>Te avisaremos cuando regresemos.";
+    } else if (modoSinServicio === 1 && diasSinServicio.includes(hoy)) {
+        bloquearServicio = true;
+    }
 
-        document.getElementById("service-message")
-            .innerHTML =
-            "Hoy no contamos con servicio.<br>Te esperamos mañana.";
+    if (bloquearServicio) {
+        modal.classList.add("show");
+        mensaje.innerHTML = textoMensaje;
+    } else {
+        modal.classList.remove("show");
     }
 }
 
